@@ -1,0 +1,6 @@
+{
+  "name": "بيري ويل — Berrywell",
+  "description": "متجر بيري ويل لأطباق السموذي الطبيعية والفاكهة الطازجة في مصر — اطلب طبقك المفضل أو اصنعه بنفسك بالجنيه المصري.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

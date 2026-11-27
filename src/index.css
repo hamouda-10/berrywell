@@ -1,0 +1,541 @@
+@import "tailwindcss";
+
+:root {
+  --c: #C8577A;
+  --accent: #FFD3DF;
+  --ink: #FFFFFF;
+  --sheet: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_020356_0c1f1f62-b6fd-48a1-9a0b-ac9d3fa08718.png&w=2600&q=85");
+  --u: min(calc(100vw / 1440), calc(100svh / 900));
+  --f: var(--u);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF8F6;
+  color: #1F171A;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", serif;
+}
+
+.font-cairo {
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+/* =========================================================
+   BERRYWELL SPLIT-WORD HERO STAGE (1440 x 900 FRAME MATH)
+   ========================================================= */
+
+.bw-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  background-color: var(--c);
+  color: var(--ink);
+}
+
+.bw-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bc);
+  pointer-events: none;
+}
+
+.bw-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% + 36 * var(--f)) calc(50% - 10 * var(--f)),
+    color-mix(in srgb, var(--bc), #ffffff 16%) 0%,
+    color-mix(in srgb, var(--bc), #ffffff 7%) 38%,
+    transparent 72%
+  );
+}
+
+.bw-bloom {
+  position: absolute;
+  width: calc(840 * var(--f));
+  height: calc(840 * var(--f));
+  left: calc(50% + 36 * var(--f) - 420 * var(--f));
+  top: calc(50% - 5 * var(--f) - 420 * var(--f));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c), #ffffff 32%) 0%,
+    color-mix(in srgb, var(--c), #ffffff 22%) 45%,
+    transparent 70%
+  );
+  filter: blur(calc(30 * var(--f)));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bw-stage {
+  display: contents;
+}
+
+.bw-frame {
+  position: absolute;
+  left: calc(50% - 720 * var(--f));
+  top: calc(50% - 450 * var(--f));
+  width: calc(1440 * var(--f));
+  height: calc(900 * var(--f));
+  pointer-events: none;
+  direction: ltr;
+  z-index: 2;
+}
+
+.bw-word {
+  position: absolute;
+  font-family: "Aref Ruqaa", serif;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 0.92;
+  white-space: nowrap;
+  direction: rtl;
+  will-change: transform, opacity;
+  text-shadow: 0 calc(10 * var(--f)) calc(28 * var(--f)) rgba(40, 10, 30, 0.14);
+}
+
+/* Upper-right Arabic Ruq'ah word half ("بيري") — behind the bowls */
+.bw-w1 {
+  font-size: calc(218 * var(--f));
+  right: calc(255 * var(--f));
+  top: calc(108 * var(--f));
+  z-index: 1;
+}
+
+/* Lower-left Arabic Ruq'ah word half ("بول") — in front of the bowls */
+.bw-w2 {
+  font-size: calc(238 * var(--f));
+  left: calc(245 * var(--f));
+  top: calc(395 * var(--f));
+  z-index: 3;
+}
+
+.bw-prods {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Shared bowl sprite styles using exact 3504 x 2336 crop math */
+.bw-bowl {
+  position: absolute;
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+  background-size: 389.33% auto;
+  visibility: hidden;
+  will-change: transform;
+  filter: drop-shadow(0 calc(22 * var(--f)) calc(26 * var(--f)) rgba(40, 10, 30, 0.26));
+}
+
+.bw-bowl.on {
+  visibility: visible;
+}
+
+/* RTL-mirrored bowl geometry so "بيري" sits behind upper-right big bowl & "بول" sits in front of lower-left */
+.bw-bowl.big {
+  left: calc(645 * var(--f));
+  top: calc(272 * var(--f));
+  width: calc(455 * var(--f));
+  height: calc(445 * var(--f));
+  z-index: 2;
+  transform: rotate(-12deg);
+}
+
+.bw-bowl.small {
+  left: calc(412 * var(--f));
+  top: calc(176 * var(--f));
+  width: calc(358 * var(--f));
+  height: calc(350 * var(--f));
+  z-index: 1;
+  transform: rotate(-8deg);
+}
+
+/* Exact sheet positions */
+.bw-bowl.big.s0 { background-position: 6.30% 13.19%; }
+.bw-bowl.big.s1 { background-position: 49.62% 13.32%; }
+.bw-bowl.big.s2 { background-position: 93.09% 13.32%; }
+.bw-bowl.small.s0 { background-position: 6.68% 87.50%; }
+.bw-bowl.small.s1 { background-position: 49.46% 87.50%; }
+.bw-bowl.small.s2 { background-position: 93.01% 87.77%; }
+
+/* Catalog card sprite crop (reusable cleanly on product cards) */
+.bw-card-sprite {
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+  background-size: 389.33% auto;
+  filter: drop-shadow(0 16px 20px rgba(40, 10, 30, 0.16));
+}
+
+.bw-card-sprite.s0 { background-position: 6.30% 13.19%; }
+.bw-card-sprite.s1 { background-position: 49.62% 13.32%; }
+.bw-card-sprite.s2 { background-position: 93.09% 13.32%; }
+
+/* Hero edge-pinned UI blocks (RTL layout) */
+.bw-logo {
+  position: absolute;
+  right: calc(56 * var(--u));
+  top: calc(24 * var(--u));
+  width: calc(182 * var(--u));
+  height: calc(86 * var(--u));
+  z-index: 10;
+  display: block;
+}
+
+.bw-links {
+  position: absolute;
+  left: 50%;
+  top: calc(63 * var(--u));
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: calc(40 * var(--u));
+  font-size: max(13px, calc(17 * var(--u)));
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.bw-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 28px;
+  padding: 4px 2px;
+  color: #ffffff;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.bw-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 1.5px;
+  background: #ffffff;
+  transition: width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bw-links a:hover::after {
+  width: 100%;
+}
+
+.bw-icons {
+  position: absolute;
+  left: calc(58 * var(--u));
+  top: calc(42 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  z-index: 10;
+}
+
+.bw-ic {
+  position: relative;
+  width: max(38px, calc(44 * var(--u)));
+  height: max(38px, calc(44 * var(--u)));
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s ease;
+}
+
+.bw-ic:hover {
+  transform: scale(1.06);
+}
+
+.bw-ic.user {
+  background-color: color-mix(in srgb, var(--c), #3a0a1c 42%);
+  color: #ffffff;
+}
+
+.bw-ic.cart {
+  background-color: #ffffff;
+  color: color-mix(in srgb, var(--c), #000000 12%);
+}
+
+.bw-ic-badge {
+  position: absolute;
+  left: -4%;
+  top: -4%;
+  min-width: max(18px, calc(18 * var(--u)));
+  height: max(18px, calc(18 * var(--u)));
+  padding: 0 4px;
+  border-radius: 99px;
+  background-color: #E8333F;
+  color: #ffffff;
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.bw-lower {
+  display: contents;
+}
+
+.bw-para {
+  position: absolute;
+  right: calc(58 * var(--u));
+  top: calc(152 * var(--u));
+  width: calc(255 * var(--u));
+  font-size: max(12px, calc(14.5 * var(--u)));
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--accent);
+  z-index: 8;
+  transition: color 0.35s ease;
+}
+
+.bw-info {
+  position: absolute;
+  left: calc(58 * var(--u));
+  bottom: calc(64 * var(--u));
+  width: calc(330 * var(--u));
+  z-index: 8;
+  text-align: right;
+}
+
+.bw-buy {
+  position: absolute;
+  right: calc(58 * var(--u));
+  bottom: calc(68 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--u));
+  z-index: 8;
+}
+
+.bw-price {
+  font-size: max(24px, calc(42 * var(--u)));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-step {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+
+.bw-sb {
+  width: max(30px, calc(30 * var(--u)));
+  height: max(30px, calc(30 * var(--u)));
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  border-radius: calc(7 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bw-sb:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.bw-sb:active {
+  transform: scale(0.94);
+}
+
+.bw-qty {
+  font-size: max(16px, calc(23 * var(--u)));
+  font-weight: 700;
+  min-width: 1.4ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bw-cta {
+  background-color: #ffffff;
+  color: color-mix(in srgb, var(--c), #000000 16%);
+  border-radius: 99px;
+  height: max(42px, calc(48 * var(--u)));
+  padding: 0 max(24px, calc(34 * var(--u)));
+  font-size: max(14px, calc(16.5 * var(--u)));
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.35s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 24px rgba(40, 10, 30, 0.14);
+}
+
+.bw-cta:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(40, 10, 30, 0.2);
+}
+
+/* Entrance pre-hide guard */
+.bw-hero.pre .bw-logo,
+.bw-hero.pre .bw-links a,
+.bw-hero.pre .bw-ic,
+.bw-hero.pre .bw-para,
+.bw-hero.pre .bw-word,
+.bw-hero.pre .bw-bowl.on,
+.bw-hero.pre .bw-info > *,
+.bw-hero.pre .bw-buy > * {
+  opacity: 0;
+}
+
+/* =========================================================
+   STACKED RESPONSIVE LAYOUT (PHONES, PORTRAIT TABLETS, SHORT LANDSCAPE)
+   ========================================================= */
+@media (max-width: 900px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --m: min(calc(100vw / 430), calc(100svh / 760));
+    --u: var(--m);
+    --f: min(calc(100vw * 0.92 / 885), calc(100svh * 0.46 / 540));
+  }
+
+  .bw-hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    padding: 0 calc(20 * var(--m)) calc(32 * var(--m));
+  }
+
+  .bw-logo {
+    right: calc(18 * var(--m));
+    top: calc(12 * var(--m));
+    width: calc(130 * var(--m));
+    height: calc(62 * var(--m));
+  }
+
+  .bw-icons {
+    left: calc(18 * var(--m));
+    top: calc(20 * var(--m));
+    gap: calc(10 * var(--m));
+  }
+
+  .bw-ic {
+    width: max(36px, calc(38 * var(--m)));
+    height: max(36px, calc(38 * var(--m)));
+  }
+
+  .bw-links {
+    position: static;
+    transform: none;
+    margin-top: calc(82 * var(--m));
+    justify-content: center;
+    gap: max(14px, calc(18 * var(--m)));
+    font-size: max(12.5px, calc(14 * var(--m)));
+    flex-wrap: wrap;
+  }
+
+  .bw-stage {
+    display: block;
+    position: relative;
+    height: calc(560 * var(--f));
+    margin: calc(8 * var(--m)) calc(-20 * var(--m)) 0;
+    z-index: 2;
+  }
+
+  .bw-frame {
+    left: calc(50% - 720 * var(--f));
+    top: calc(-145 * var(--f));
+  }
+
+  .bw-bloom {
+    left: calc(50% - 420 * var(--f));
+    top: calc(280 * var(--f) - 420 * var(--f));
+  }
+
+  .bw-lower {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 6;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .bw-info {
+    position: static;
+    width: 100%;
+    order: 1;
+  }
+
+  .bw-buy {
+    position: static;
+    width: 100%;
+    order: 2;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .bw-para {
+    position: static;
+    width: 100%;
+    max-width: 38em;
+    order: 3;
+    font-size: max(13px, calc(13.5 * var(--m)));
+    margin-top: 4px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --m: min(calc(100vw / 900), calc(100svh / 400));
+    --f: min(calc(100vw * 0.62 / 885), calc(100svh * 0.72 / 540));
+  }
+
+  .bw-links {
+    margin-top: calc(22 * var(--m));
+  }
+
+  .bw-stage {
+    height: calc(560 * var(--f));
+  }
+
+  .bw-lower {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .bw-para {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bw-hero.pre .bw-logo,
+  .bw-hero.pre .bw-links a,
+  .bw-hero.pre .bw-ic,
+  .bw-hero.pre .bw-para,
+  .bw-hero.pre .bw-word,
+  .bw-hero.pre .bw-bowl.on,
+  .bw-hero.pre .bw-info > *,
+  .bw-hero.pre .bw-buy > * {
+    opacity: 1 !important;
+  }
+}
